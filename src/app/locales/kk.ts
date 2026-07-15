@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Ақау орын алғанда есеп аласыз.",
   "With Configuration": "Конфигурациямен",
   "Configuration files may contain private content and should not be made public.": "Конфигурация файлдарында жеке деректер болуы мүмкін, сондықтан оларды жариялауға болмайды.",
-  "Encrypt with age for Project S": "Project S үшін age арқылы шифрлау",
+  "Encrypt with age for reF1nd": "reF1nd үшін age арқылы шифрлау",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) — заманауи әрі қауіпсіз асимметриялық шифрлау құралы. Қосулы болса, zip файлы осы жобаның ашық кілтімен шифрланады, сондықтан оны жария түрде, мысалы, GitHub issues бөлімінде жариялауға болады.",
   "OOM Report": "OOM есебі",
   "Power Report": "Қуат есебі",

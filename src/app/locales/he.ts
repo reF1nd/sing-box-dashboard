@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "יתקבל דוח כאשר מתרחשת קריסה.",
   "With Configuration": "כולל תצורה",
   "Configuration files may contain private content and should not be made public.": "קובצי תצורה עשויים להכיל תוכן פרטי ואין לפרסם אותם.",
-  "Encrypt with age for Project S": "הצפנה באמצעות age עבור Project S",
+  "Encrypt with age for reF1nd": "הצפנה באמצעות age עבור reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) הוא כלי הצפנה אסימטרית מודרני ומאובטח. כאשר האפשרות מופעלת, קובץ ה‑zip מוצפן במפתח הציבורי של פרויקט זה כך שניתן לפרסם אותו בפומבי, למשל ב‑GitHub issues.",
   "OOM Report": "דוח OOM",
   "Power Report": "דוח צריכת חשמל",

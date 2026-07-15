@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "ستتلقى تقريرًا عند حدوث عطل.",
   "With Configuration": "مع التكوين",
   "Configuration files may contain private content and should not be made public.": "قد تحتوي ملفات التكوين على محتوى خاص ويجب عدم نشرها للعامة.",
-  "Encrypt with age for Project S": "التشفير باستخدام age لـ Project S",
+  "Encrypt with age for reF1nd": "التشفير باستخدام age لـ reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) هي أداة تشفير غير متماثل حديثة وآمنة. عند تمكينها، يُشفَّر ملف zip بالمفتاح العام لهذا المشروع بحيث يمكن نشره للعامة، على سبيل المثال في مشكلات GitHub.",
   "OOM Report": "تقرير OOM",
   "Power Report": "تقرير الطاقة",

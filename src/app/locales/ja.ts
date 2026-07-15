@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "クラッシュが発生したときにレポートを受け取ります。",
   "With Configuration": "構成を含める",
   "Configuration files may contain private content and should not be made public.": "構成ファイルには個人的な内容が含まれている可能性があるため、公開しないでください。",
-  "Encrypt with age for Project S": "Project S用にageで暗号化",
+  "Encrypt with age for reF1nd": "reF1nd用にageで暗号化",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age)は、モダンで安全な非対称暗号化ツールです。有効にすると、zipファイルがこのプロジェクトの公開鍵で暗号化されるため、GitHubのIssueなどで公開できます。",
   "OOM Report": "OOMレポート",
   "Power Report": "電力レポート",

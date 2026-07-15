@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "ക്രാഷ് സംഭവിക്കുമ്പോൾ നിങ്ങൾക്ക് ഒരു റിപ്പോർട്ട് ലഭിക്കും.",
   "With Configuration": "കോൺഫിഗറേഷൻ സഹിതം",
   "Configuration files may contain private content and should not be made public.": "കോൺഫിഗറേഷൻ ഫയലുകളിൽ സ്വകാര്യ ഉള്ളടക്കം അടങ്ങിയിരിക്കാം, അവ പൊതുവാക്കരുത്.",
-  "Encrypt with age for Project S": "Project S-നായി age ഉപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്യുക",
+  "Encrypt with age for reF1nd": "reF1nd-നായി age ഉപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്യുക",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) ആധുനികവും സുരക്ഷിതവുമായ ഒരു അസമമിത എൻക്രിപ്ഷൻ ടൂളാണ്. പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ, zip ഫയൽ ഈ പ്രോജക്റ്റിന്റെ പബ്ലിക് കീ ഉപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്യുന്നതിനാൽ അത് പൊതുവായി പോസ്റ്റ് ചെയ്യാം, ഉദാ. GitHub issues-ൽ.",
   "OOM Report": "OOM റിപ്പോർട്ട്",
   "Power Report": "പവർ റിപ്പോർട്ട്",

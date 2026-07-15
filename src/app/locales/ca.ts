@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Rebràs un informe quan es produeixi un error.",
   "With Configuration": "Amb la configuració",
   "Configuration files may contain private content and should not be made public.": "Els fitxers de configuració poden contenir informació privada i no s’haurien de fer públics.",
-  "Encrypt with age for Project S": "Xifra amb age per a Project S",
+  "Encrypt with age for reF1nd": "Xifra amb age per a reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) és una eina de xifratge asimètric moderna i segura. Si s’activa, el fitxer zip es xifra amb la clau pública d’aquest projecte perquè es pugui publicar, per exemple, a les incidències de GitHub.",
   "OOM Report": "Informe d’OOM",
   "Power Report": "Informe d’energia",

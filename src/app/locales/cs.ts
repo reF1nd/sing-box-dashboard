@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Při pádu obdržíte hlášení.",
   "With Configuration": "S konfigurací",
   "Configuration files may contain private content and should not be made public.": "Konfigurační soubory mohou obsahovat soukromé údaje a neměly by být zveřejňovány.",
-  "Encrypt with age for Project S": "Zašifrovat pomocí age pro Project S",
+  "Encrypt with age for reF1nd": "Zašifrovat pomocí age pro reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) je moderní a bezpečný nástroj pro asymetrické šifrování. Je-li zapnuto, soubor zip se zašifruje veřejným klíčem tohoto projektu, takže ho lze zveřejnit, například v issues na GitHubu.",
   "OOM Report": "Hlášení OOM",
   "Power Report": "Hlášení o napájení",

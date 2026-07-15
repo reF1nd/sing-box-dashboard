@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "คุณจะได้รับรายงานเมื่อเกิดการขัดข้อง",
   "With Configuration": "รวมการกำหนดค่า",
   "Configuration files may contain private content and should not be made public.": "ไฟล์การกำหนดค่าอาจมีเนื้อหาส่วนตัวและไม่ควรเผยแพร่สู่สาธารณะ",
-  "Encrypt with age for Project S": "เข้ารหัสด้วย age สำหรับ Project S",
+  "Encrypt with age for reF1nd": "เข้ารหัสด้วย age สำหรับ reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) เป็นเครื่องมือเข้ารหัสแบบอสมมาตรที่ทันสมัยและปลอดภัย เมื่อเปิดใช้งาน ไฟล์ zip จะถูกเข้ารหัสด้วยคีย์สาธารณะของโปรเจกต์นี้ เพื่อให้สามารถโพสต์สู่สาธารณะได้ เช่น ใน GitHub issue",
   "OOM Report": "รายงาน OOM",
   "Power Report": "รายงานพลังงาน",

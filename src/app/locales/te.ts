@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "క్రాష్ జరిగినప్పుడు మీకు రిపోర్ట్ అందుతుంది.",
   "With Configuration": "కాన్ఫిగరేషన్‌తో",
   "Configuration files may contain private content and should not be made public.": "కాన్ఫిగరేషన్ ఫైల్‌లలో ప్రైవేట్ కంటెంట్ ఉండవచ్చు, వాటిని పబ్లిక్ చేయకూడదు.",
-  "Encrypt with age for Project S": "Project S కోసం ageతో ఎన్‌క్రిప్ట్ చేయండి",
+  "Encrypt with age for reF1nd": "reF1nd కోసం ageతో ఎన్‌క్రిప్ట్ చేయండి",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) అనేది ఆధునికమైన, సురక్షితమైన అసమాన ఎన్‌క్రిప్షన్ టూల్. ఎనేబుల్ చేసినప్పుడు, zip ఫైల్ ఈ ప్రాజెక్ట్ పబ్లిక్ కీతో ఎన్‌క్రిప్ట్ చేయబడుతుంది, కాబట్టి దాన్ని పబ్లిక్‌గా పోస్ట్ చేయవచ్చు, ఉదా. GitHub issuesలో.",
   "OOM Report": "OOM రిపోర్ట్",
   "Power Report": "పవర్ రిపోర్ట్",

@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "کریش ہونے پر آپ کو ایک رپورٹ موصول ہوگی۔",
   "With Configuration": "کنفیگریشن کے ساتھ",
   "Configuration files may contain private content and should not be made public.": "کنفیگریشن فائلوں میں نجی مواد ہو سکتا ہے اور انہیں عام نہیں کیا جانا چاہیے۔",
-  "Encrypt with age for Project S": "Project S کے لیے age سے انکرپٹ کریں",
+  "Encrypt with age for reF1nd": "reF1nd کے لیے age سے انکرپٹ کریں",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) ایک جدید اور محفوظ غیر متناظر انکرپشن ٹول ہے۔ فعال ہونے پر، zip فائل کو اس پروجیکٹ کی پبلک کلید سے انکرپٹ کیا جاتا ہے تاکہ اسے عوامی طور پر پوسٹ کیا جا سکے، مثلاً GitHub issues میں۔",
   "OOM Report": "OOM رپورٹ",
   "Power Report": "پاور رپورٹ",

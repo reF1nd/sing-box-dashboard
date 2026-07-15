@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Veți primi un raport atunci când apare o blocare.",
   "With Configuration": "Cu configurația",
   "Configuration files may contain private content and should not be made public.": "Fișierele de configurare pot conține informații private și nu trebuie făcute publice.",
-  "Encrypt with age for Project S": "Criptare cu age pentru Project S",
+  "Encrypt with age for reF1nd": "Criptare cu age pentru reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) este un instrument modern și sigur de criptare asimetrică. Când este activat, fișierul zip este criptat cu cheia publică a acestui proiect, astfel încât să poată fi publicat, de exemplu, în problemele GitHub.",
   "OOM Report": "Raport OOM",
   "Power Report": "Raport de energie",

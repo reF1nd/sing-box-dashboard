@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Θα λαμβάνετε μια αναφορά όταν προκύπτει σφάλμα.",
   "With Configuration": "Με διαμόρφωση",
   "Configuration files may contain private content and should not be made public.": "Τα αρχεία διαμόρφωσης ενδέχεται να περιέχουν ιδιωτικό περιεχόμενο και δεν πρέπει να δημοσιοποιούνται.",
-  "Encrypt with age for Project S": "Κρυπτογράφηση με age για το Project S",
+  "Encrypt with age for reF1nd": "Κρυπτογράφηση με age για το reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "Το [age](https://github.com/filosottile/age) είναι ένα σύγχρονο και ασφαλές εργαλείο ασύμμετρης κρυπτογράφησης. Όταν είναι ενεργοποιημένο, το αρχείο zip κρυπτογραφείται με το δημόσιο κλειδί αυτού του έργου, ώστε να μπορεί να δημοσιευτεί, π.χ. σε ζητήματα του GitHub.",
   "OOM Report": "Αναφορά OOM",
   "Power Report": "Αναφορά ενέργειας",

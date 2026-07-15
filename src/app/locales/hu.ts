@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Összeomlás esetén jelentést kap.",
   "With Configuration": "Konfigurációval",
   "Configuration files may contain private content and should not be made public.": "A konfigurációs fájlok személyes tartalmat tartalmazhatnak, ezért nem szabad nyilvánossá tenni őket.",
-  "Encrypt with age for Project S": "Titkosítás age-dzsel a Project S számára",
+  "Encrypt with age for reF1nd": "Titkosítás age-dzsel a reF1nd számára",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "Az [age](https://github.com/filosottile/age) egy modern és biztonságos aszimmetrikus titkosítóeszköz. Ha engedélyezve van, a zip-fájl titkosítása a projekt nyilvános kulcsával történik, így nyilvánosan közzétehető, például GitHub-hibajegyekben.",
   "OOM Report": "OOM-jelentés",
   "Power Report": "Energiajelentés",

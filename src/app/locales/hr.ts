@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Primit ćete izvješće kada dođe do rušenja.",
   "With Configuration": "S konfiguracijom",
   "Configuration files may contain private content and should not be made public.": "Konfiguracijske datoteke mogu sadržavati privatne podatke i ne bi ih trebalo objavljivati.",
-  "Encrypt with age for Project S": "Šifriraj pomoću age za Project S",
+  "Encrypt with age for reF1nd": "Šifriraj pomoću age za reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) moderan je i siguran alat za asimetrično šifriranje. Kada je uključen, zip datoteka šifrira se javnim ključem ovog projekta kako bi se mogla javno objaviti, npr. u GitHub prijavama problema.",
   "OOM Report": "OOM izvješće",
   "Power Report": "Izvješće o napajanju",

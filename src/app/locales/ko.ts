@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "충돌이 발생하면 보고서를 받게 됩니다.",
   "With Configuration": "구성 포함",
   "Configuration files may contain private content and should not be made public.": "구성 파일에는 개인 정보가 포함될 수 있으므로 공개해서는 안 됩니다.",
-  "Encrypt with age for Project S": "Project S용 age로 암호화",
+  "Encrypt with age for reF1nd": "reF1nd용 age로 암호화",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age)는 현대적이고 안전한 비대칭 암호화 도구입니다. 활성화하면 zip 파일이 이 프로젝트의 공개 키로 암호화되므로 GitHub 이슈 등에 공개적으로 게시할 수 있습니다.",
   "OOM Report": "OOM 보고서",
   "Power Report": "전력 보고서",

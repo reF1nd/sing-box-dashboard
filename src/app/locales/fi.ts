@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Saat raportin, kun tapahtuu kaatuminen.",
   "With Configuration": "Määritysten kanssa",
   "Configuration files may contain private content and should not be made public.": "Määritystiedostot voivat sisältää yksityisiä tietoja, eikä niitä pidä julkaista.",
-  "Encrypt with age for Project S": "Salaa agella Project S:lle",
+  "Encrypt with age for reF1nd": "Salaa agella reF1nd:lle",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) on moderni ja turvallinen asymmetrisen salauksen työkalu. Kun tämä on käytössä, zip-tiedosto salataan tämän projektin julkisella avaimella, jotta sen voi julkaista esimerkiksi GitHub-issueissa.",
   "OOM Report": "OOM-raportti",
   "Power Report": "Virtaraportti",

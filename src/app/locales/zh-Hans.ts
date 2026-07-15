@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "当遇到崩溃时，您将会收到报告。",
   "With Configuration": "附带配置",
   "Configuration files may contain private content and should not be made public.": "配置文件可能包含隐私内容，不应该被公开发布。",
-  "Encrypt with age for Project S": "为 Project S 使用 age 加密",
+  "Encrypt with age for reF1nd": "使用 age 加密给 reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) 是一个现代且安全的非对称加密工具。启用后，zip 文件将使用本项目的公钥加密，因此可以公开发布，例如发布在 GitHub issue 中。",
   "OOM Report": "内存不足报告",
   "Power Report": "电源报告",

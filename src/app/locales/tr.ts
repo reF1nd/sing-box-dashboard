@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Bir çökme olduğunda rapor alırsınız.",
   "With Configuration": "Yapılandırmayla",
   "Configuration files may contain private content and should not be made public.": "Yapılandırma dosyaları özel içerik barındırabilir ve herkese açık hâle getirilmemelidir.",
-  "Encrypt with age for Project S": "Project S için age ile şifrele",
+  "Encrypt with age for reF1nd": "reF1nd için age ile şifrele",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age), modern ve güvenli bir asimetrik şifreleme aracıdır. Etkinleştirildiğinde zip dosyası bu projenin açık anahtarıyla şifrelenir; böylece örneğin GitHub sorunlarında herkese açık olarak paylaşılabilir.",
   "OOM Report": "OOM Raporu",
   "Power Report": "Güç Raporu",

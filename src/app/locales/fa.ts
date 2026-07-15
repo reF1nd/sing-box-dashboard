@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "هنگام وقوع خرابی، گزارشی دریافت خواهید کرد.",
   "With Configuration": "همراه با پیکربندی",
   "Configuration files may contain private content and should not be made public.": "فایل‌های پیکربندی ممکن است حاوی محتوای خصوصی باشند و نباید عمومی شوند.",
-  "Encrypt with age for Project S": "رمزگذاری با age برای Project S",
+  "Encrypt with age for reF1nd": "رمزگذاری با age برای reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) یک ابزار رمزگذاری نامتقارن مدرن و امن است. هنگام فعال‌سازی، فایل zip با کلید عمومی این پروژه رمزگذاری می‌شود تا بتوان آن را به‌صورت عمومی منتشر کرد، مثلاً در issueهای گیت‌هاب.",
   "OOM Report": "گزارش کمبود حافظه",
   "Power Report": "گزارش مصرف انرژی",

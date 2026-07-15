@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "செயலிழப்பு ஏற்படும்போது உங்களுக்கு அறிக்கை கிடைக்கும்.",
   "With Configuration": "உள்ளமைவுடன்",
   "Configuration files may contain private content and should not be made public.": "உள்ளமைவுக் கோப்புகளில் தனிப்பட்ட உள்ளடக்கம் இருக்கலாம், அவற்றைப் பொதுவில் வெளியிடக் கூடாது.",
-  "Encrypt with age for Project S": "Project S-க்காக age மூலம் என்க்ரிப்ட் செய்",
+  "Encrypt with age for reF1nd": "reF1nd-க்காக age மூலம் என்க்ரிப்ட் செய்",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) என்பது நவீனமான, பாதுகாப்பான சமச்சீரற்ற என்க்ரிப்ஷன் கருவி. இயக்கப்பட்டால், zip கோப்பு இந்தத் திட்டத்தின் பொது விசையால் என்க்ரிப்ட் செய்யப்படும், எனவே அதைப் பொதுவில் இடுகையிடலாம், எ.கா. GitHub issues-இல்.",
   "OOM Report": "OOM அறிக்கை",
   "Power Report": "மின் அறிக்கை",

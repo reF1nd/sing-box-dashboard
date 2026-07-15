@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Du får en rapport när en krasch inträffar.",
   "With Configuration": "Med konfiguration",
   "Configuration files may contain private content and should not be made public.": "Konfigurationsfiler kan innehålla privat innehåll och bör inte offentliggöras.",
-  "Encrypt with age for Project S": "Kryptera med age för Project S",
+  "Encrypt with age for reF1nd": "Kryptera med age för reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) är ett modernt och säkert verktyg för asymmetrisk kryptering. När det är aktiverat krypteras zip-filen med projektets offentliga nyckel så att den kan publiceras offentligt, till exempel i GitHub-ärenden.",
   "OOM Report": "OOM-rapport",
   "Power Report": "Energirapport",

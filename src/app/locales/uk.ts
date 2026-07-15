@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Ви отримаєте звіт, коли станеться збій.",
   "With Configuration": "З конфігурацією",
   "Configuration files may contain private content and should not be made public.": "Файли конфігурації можуть містити приватні дані, тому їх не слід оприлюднювати.",
-  "Encrypt with age for Project S": "Зашифрувати за допомогою age для Project S",
+  "Encrypt with age for reF1nd": "Зашифрувати за допомогою age для reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) — сучасний і безпечний інструмент асиметричного шифрування. Якщо ввімкнено, zip-файл шифрується відкритим ключем цього проєкту, тож його можна оприлюднити, наприклад у GitHub issues.",
   "OOM Report": "Звіт OOM",
   "Power Report": "Звіт про живлення",

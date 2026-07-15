@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Bạn sẽ nhận được báo cáo khi xảy ra sự cố.",
   "With Configuration": "Kèm cấu hình",
   "Configuration files may contain private content and should not be made public.": "Tệp cấu hình có thể chứa nội dung riêng tư và không nên công khai.",
-  "Encrypt with age for Project S": "Mã hóa bằng age cho Project S",
+  "Encrypt with age for reF1nd": "Mã hóa bằng age cho reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) là một công cụ mã hóa bất đối xứng hiện đại và an toàn. Khi được bật, tệp zip sẽ được mã hóa bằng khóa công khai của dự án này để có thể đăng công khai, ví dụ như trong GitHub issue.",
   "OOM Report": "Báo cáo OOM",
   "Power Report": "Báo cáo năng lượng",

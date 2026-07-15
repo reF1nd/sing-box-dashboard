@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Anda akan menerima laporan saat terjadi kerusakan.",
   "With Configuration": "Dengan Konfigurasi",
   "Configuration files may contain private content and should not be made public.": "File konfigurasi mungkin berisi konten pribadi dan tidak boleh dipublikasikan.",
-  "Encrypt with age for Project S": "Enkripsi dengan age untuk Project S",
+  "Encrypt with age for reF1nd": "Enkripsi dengan age untuk reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) adalah alat enkripsi asimetris yang modern dan aman. Jika diaktifkan, file zip dienkripsi dengan kunci publik proyek ini sehingga dapat diunggah secara publik, misalnya di GitHub issue.",
   "OOM Report": "Laporan OOM",
   "Power Report": "Laporan Daya",

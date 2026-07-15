@@ -411,7 +411,7 @@ export default {
   "You will receive a report when a crash occurs.": "Įvykus strigčiai gausite ataskaitą.",
   "With Configuration": "Su konfigūracija",
   "Configuration files may contain private content and should not be made public.": "Konfigūracijos failuose gali būti privačios informacijos, todėl jų nereikėtų skelbti viešai.",
-  "Encrypt with age for Project S": "Šifruoti naudojant age, skirtą Project S",
+  "Encrypt with age for reF1nd": "Šifruoti naudojant age, skirtą reF1nd",
   "[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project's public key so it can be posted publicly, e.g. in GitHub issues.": "[age](https://github.com/filosottile/age) – modernus ir saugus asimetrinio šifravimo įrankis. Įjungus zip failas užšifruojamas šio projekto viešuoju raktu, todėl jį galima paskelbti viešai, pvz., GitHub problemų pranešimuose.",
   "OOM Report": "OOM ataskaita",
   "Power Report": "Energijos ataskaita",
