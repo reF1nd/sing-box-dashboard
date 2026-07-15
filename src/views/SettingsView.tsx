@@ -38,7 +38,8 @@ import styles from "./SettingsView.module.css";
 import { cx } from "../lib/cx";
 
 export function SettingsView() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const documentation = `https://ref1nd.github.io/sing-box-docs/${language}/docs/`;
   const host = useDesktopHost();
   const localHost = useLocalDesktopHost();
 
@@ -76,14 +77,14 @@ export function SettingsView() {
             <NavRow
               icon="description"
               title={t("Documentation")}
-              href="https://sing-box.sagernet.org"
+              href={documentation}
               contextMenu={
                 host !== null ? (
                   <>
-                    <MenuLink href="https://sing-box.sagernet.org/changelog/">
+                    <MenuLink href={`${documentation}changelog/`}>
                       {t("Changelog")}
                     </MenuLink>
-                    <MenuLink href="https://sing-box.sagernet.org/configuration/">
+                    <MenuLink href={`${documentation}configuration/`}>
                       {t("Configuration")}
                     </MenuLink>
                   </>
@@ -95,12 +96,12 @@ export function SettingsView() {
               title={t("Source Code")}
               href={
                 host !== null
-                  ? "https://github.com/SagerNet/sing-box"
-                  : "https://github.com/SagerNet/sing-box-dashboard"
+                  ? "https://github.com/reF1nd/sing-box"
+                  : "https://github.com/reF1nd/sing-box-dashboard"
               }
               contextMenu={
                 host !== null ? (
-                  <MenuLink href="https://github.com/SagerNet/sing-box/releases">
+                  <MenuLink href="https://github.com/reF1nd/sing-box-releases/releases">
                     {t("Releases")}
                   </MenuLink>
                 ) : undefined
