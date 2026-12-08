@@ -857,17 +857,39 @@ export function Field(props: { label: ReactNode; children: ReactElement<{ id?: s
   );
 }
 
-export function SearchInput(props: { value: string; onChange: (value: string) => void }) {
+export function SearchInput(props: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  inputRef?: RefObject<HTMLInputElement | null>;
+  tabIndex?: number;
+}) {
   const { t } = useI18n();
   return (
-    <div className="search-input">
+    <div className={cx("search-input", props.value !== "" && "has-clear")}>
       <Icon name="search" size={14} />
       <input
+        ref={props.inputRef}
         className="input"
-        placeholder={t("Search")}
+        placeholder={props.placeholder ?? t("Search")}
         value={props.value}
+        tabIndex={props.tabIndex}
         onChange={(event) => props.onChange(event.target.value)}
       />
+      {props.value !== "" && (
+        <IconButton
+          className="search-clear"
+          title={t("Clear")}
+          aria-label={t("Clear")}
+          tabIndex={props.tabIndex}
+          onClick={() => {
+            props.onChange("");
+            props.inputRef?.current?.focus();
+          }}
+        >
+          <Icon name="close" size={14} />
+        </IconButton>
+      )}
     </div>
   );
 }

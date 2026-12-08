@@ -567,6 +567,15 @@ export const TRANSLATIONS = {
     "fa": "هنگام تجاوز حافظه سرویس از حد مجاز، تمام اتصالات را برای آزادسازی حافظه قطع کنید.",
     "ru": "Завершить все соединения для освобождения памяти при превышении лимита памяти сервиса.",
   },
+
+  "No matching nodes": { "zh-Hans": "没有匹配的节点", "zh-Hant": "沒有匹配的節點", "fa": "گره منطبقی یافت نشد", "ru": "Совпадающих узлов нет" },
+  "Group": { "zh-Hans": "分组", "zh-Hant": "分組", "fa": "گروه", "ru": "Группа" },
+  "Selected": { "zh-Hans": "已选择", "zh-Hant": "已選擇", "fa": "انتخاب‌شده", "ru": "Выбрано" },
+  "Not selected": { "zh-Hans": "未选择", "zh-Hant": "未選擇", "fa": "انتخاب‌نشده", "ru": "Не выбрано" },
+  "Select": { "zh-Hans": "选择", "zh-Hant": "選擇", "fa": "انتخاب", "ru": "Выбрать" },
+  "Not tested": { "zh-Hans": "未测试", "zh-Hant": "未測試", "fa": "آزمایش‌نشده", "ru": "Не проверено" },
+  "Last tested": { "zh-Hans": "上次测试", "zh-Hant": "上次測試", "fa": "آخرین آزمایش", "ru": "Последняя проверка" },
+  "Clear": { "zh-Hans": "清除", "zh-Hant": "清除", "fa": "پاک کردن", "ru": "Очистить" },
 } as const satisfies Record<string, Record<TranslatedLanguage, string | PluralForms>>;
 
 export type MessageKey = keyof typeof TRANSLATIONS;

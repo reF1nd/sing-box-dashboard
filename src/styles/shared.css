@@ -806,7 +806,7 @@ button.select:disabled {
   align-items: center;
 }
 
-.search-input .icon {
+.search-input > .icon {
   position: absolute;
   inset-inline-start: 9px;
   color: var(--text-faint);
@@ -815,6 +815,17 @@ button.select:disabled {
 
 .search-input input {
   padding-inline-start: var(--space-32);
+}
+
+.search-input.has-clear input {
+  padding-inline-end: var(--space-32);
+}
+
+.search-clear {
+  position: absolute;
+  inset-inline-end: var(--space-2);
+  width: 26px;
+  height: 26px;
 }
 
 .secret-input {

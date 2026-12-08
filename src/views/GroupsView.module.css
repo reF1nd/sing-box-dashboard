@@ -13,10 +13,65 @@
   border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
 
+.group-card :global(.card-header) > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .group-card.expanded :global(.card-header) {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky-header);
+}
+
+.search-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--control-height);
+  height: var(--control-height);
+  transition: width 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.search-slot.search-open {
+  width: 180px;
+}
+
+.search-trigger {
+  position: absolute;
+  inset-inline-end: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.search-slot.search-open .search-trigger {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.search-field {
+  width: 100%;
+  padding: var(--space-4);
+  margin: calc(-1 * var(--space-4));
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.search-slot.search-open .search-field {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.empty-search {
+  padding: var(--space-16) var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+  text-align: center;
+  animation: items-in var(--transition-medium);
 }
 
 .group-items {
@@ -24,6 +79,7 @@
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: var(--space-10);
   margin-top: 0;
+  animation: items-in var(--transition-medium);
 }
 
 .group-item {
@@ -92,6 +148,7 @@
   flex-wrap: wrap;
   gap: var(--space-4);
   margin-top: 0;
+  animation: items-in var(--transition-medium);
 }
 
 .group-dot {
@@ -122,13 +179,29 @@
   border-radius: 50%;
 }
 
+.detail-actions {
+  margin-top: var(--space-14);
+}
+
+@keyframes items-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
 @media (max-width: 720px) {
   .group-items {
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
 
   .group-card :global(.card-header) {
+      flex-wrap: wrap;
       padding: var(--space-14) var(--space-14) var(--space-12);
       margin: calc(-1 * var(--space-14)) calc(-1 * var(--space-14)) 0;
+    }
+
+  .search-slot.search-open {
+      width: 144px;
     }
 }
