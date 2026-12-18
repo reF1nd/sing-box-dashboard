@@ -14,10 +14,16 @@ export interface ServerCapabilities {
   supports(capability: Capability): boolean;
 }
 
-export function makeCapabilities(apiVersion: number | null): ServerCapabilities {
+export function makeCapabilities(
+  apiVersion: number | null,
+  unsupported?: ReadonlySet<Capability>,
+): ServerCapabilities {
   return {
     ready: apiVersion !== null,
-    supports: (capability) => apiVersion !== null && apiVersion >= MIN_API_VERSION[capability],
+    supports: (capability) =>
+      apiVersion !== null &&
+      apiVersion >= MIN_API_VERSION[capability] &&
+      !unsupported?.has(capability),
   };
 }
 

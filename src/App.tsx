@@ -744,9 +744,13 @@ function ShellContent(props: ShellProps & { onRetry: () => void }) {
 
   const reachable = serviceStatus.phase === "active";
   const { serverInfo } = serviceStatus.data;
+  const unsupportedCapabilities = useSyncExternalStore(
+    api.subscribeUnsupportedCapabilities,
+    api.getUnsupportedCapabilities,
+  );
   const capabilities = useMemo(
-    () => makeCapabilities(serverInfo?.apiVersion ?? null),
-    [serverInfo],
+    () => makeCapabilities(serverInfo?.apiVersion ?? null, unsupportedCapabilities),
+    [serverInfo, unsupportedCapabilities],
   );
 
   useEffect(() => {

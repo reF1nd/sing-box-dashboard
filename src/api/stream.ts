@@ -13,6 +13,7 @@ export interface StreamSnapshot<T> {
 export interface StreamContext<T> {
   signal: AbortSignal;
   update(updater: (data: T) => T): void;
+  reset(): void;
 }
 
 export async function consumeBatches<T>(
@@ -153,8 +154,17 @@ export class StreamStore<T> {
         await this.runStream({
           signal,
           update: (updater) => {
+            if (signal.aborted) {
+              return;
+            }
             attempt = 0;
             this.setSnapshot({ phase: "active", data: updater(this.snapshot.data) });
+          },
+          reset: () => {
+            if (signal.aborted) {
+              return;
+            }
+            this.setSnapshot({ phase: "connecting", data: this.createInitial() });
           },
         });
       } catch (error) {

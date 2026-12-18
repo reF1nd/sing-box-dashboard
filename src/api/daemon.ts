@@ -1,9 +1,8 @@
 import type { DescMessage, DescMethodBiDiStreaming } from "@bufbuild/protobuf";
-import type { Client, Transport } from "@connectrpc/connect";
-import { createClient } from "@connectrpc/connect";
+import { Code, ConnectError, createClient, type Client, type Transport } from "@connectrpc/connect";
 import { createGrpcWebTransport } from "@connectrpc/connect-web";
 
-import { MIN_API_VERSION } from "../app/capabilities";
+import { MIN_API_VERSION, type Capability } from "../app/capabilities";
 import type { Translate } from "../app/i18n";
 import {
   Connection,
@@ -138,7 +137,14 @@ export class DaemonApi {
   readonly vpn: StreamStore<VPNData>;
   readonly usbip: StreamStore<UsbipData>;
 
+  private readonly unifiedVPNService: VPNService;
+  private readonly legacyVPNService: VPNService;
   private vpnService: VPNService;
+  private vpnSnapshotSource: VPNService | null = null;
+  private connectionGeneration = 0;
+  private connectionSignal: AbortSignal | null = null;
+  private unsupportedCapabilities: ReadonlySet<Capability> = new Set();
+  private readonly capabilityListeners = new Set<() => void>();
 
   private logSequence = 0;
 
@@ -149,17 +155,37 @@ export class DaemonApi {
     this.client = this.bidirectionalTransport
       ? createClient(StartedService, this.bidirectionalTransport)
       : createRemoteClient(config, language);
-    const unified = unifiedVPN(this.client);
-    const legacy = legacyVPN(this.client, t);
-    this.vpnService = unified;
+    this.unifiedVPNService = unifiedVPN(this.client);
+    this.legacyVPNService = legacyVPN(this.client, t);
+    this.vpnService = this.unifiedVPNService;
     this.serviceStatus = new StreamStore<ServiceStatusData>(
       () => ({ status: null, serverInfo: null }),
       async ({ signal, update }) => {
-        const serverInfo = await this.client.getVersion({}, { signal });
-        this.vpnService = serverInfo.apiVersion >= MIN_API_VERSION.unifiedVPN ? unified : legacy;
-        this.vpn.reconnectNow();
-        for await (const status of this.client.subscribeServiceStatus({}, { signal })) {
-          update(() => ({ status, serverInfo }));
+        const connection = new AbortController();
+        const onAbort = () => connection.abort();
+        signal.addEventListener("abort", onAbort, { once: true });
+        try {
+          const serverInfo = await this.client.getVersion({}, { signal });
+          if (signal.aborted) {
+            return;
+          }
+          this.connectionGeneration += 1;
+          this.connectionSignal = connection.signal;
+          this.resetUnsupportedCapabilities();
+          this.vpnService =
+            serverInfo.apiVersion >= MIN_API_VERSION.unifiedVPN
+              ? this.unifiedVPNService
+              : this.legacyVPNService;
+          this.vpn.reconnectNow();
+          for await (const status of this.client.subscribeServiceStatus({}, { signal })) {
+            if (signal.aborted) {
+              return;
+            }
+            update(() => ({ status, serverInfo }));
+          }
+        } finally {
+          signal.removeEventListener("abort", onAbort);
+          connection.abort();
         }
       },
     );
@@ -269,7 +295,59 @@ export class DaemonApi {
 
     this.vpn = new StreamStore<VPNData>(
       () => ({ endpoints: [], loaded: false }),
-      (context) => this.vpnService.subscribe(context),
+      async (context) => {
+        const connection = this.captureConnection();
+        const service = this.vpnService;
+        let publishedInAttempt = false;
+        const wrapContext = (activeService: VPNService) => ({
+          signal: context.signal,
+          update: (updater: (data: VPNData) => VPNData) => {
+            publishedInAttempt = true;
+            this.vpnSnapshotSource = activeService;
+            context.update(updater);
+          },
+          reset: () => {
+            this.vpnSnapshotSource = null;
+            context.reset();
+          },
+        });
+        try {
+          await service.subscribe(wrapContext(service));
+        } catch (error) {
+          if (
+            !context.signal.aborted &&
+            this.isCurrentConnection(connection) &&
+            service === this.unifiedVPNService &&
+            isUnimplementedError(error)
+          ) {
+            this.vpnService = this.legacyVPNService;
+            this.markCapabilityUnsupported("unifiedVPN");
+            if (publishedInAttempt || this.vpnSnapshotSource === this.unifiedVPNService) {
+              this.vpnSnapshotSource = null;
+              context.reset();
+            }
+            try {
+              await this.legacyVPNService.subscribe(wrapContext(this.legacyVPNService));
+            } catch (fallbackError) {
+              if (!context.signal.aborted && this.vpnSnapshotSource !== this.legacyVPNService) {
+                this.vpnSnapshotSource = null;
+                context.reset();
+              }
+              throw fallbackError;
+            }
+            return;
+          }
+          if (
+            !context.signal.aborted &&
+            this.vpnSnapshotSource !== null &&
+            this.vpnSnapshotSource !== service
+          ) {
+            this.vpnSnapshotSource = null;
+            context.reset();
+          }
+          throw error;
+        }
+      },
     );
 
     this.usbip = new StreamStore<UsbipData>(
@@ -358,12 +436,77 @@ export class DaemonApi {
     return response.warnings;
   }
 
+  subscribeUnsupportedCapabilities = (listener: () => void): (() => void) => {
+    this.capabilityListeners.add(listener);
+    return () => {
+      this.capabilityListeners.delete(listener);
+    };
+  };
+
+  getUnsupportedCapabilities = (): ReadonlySet<Capability> => this.unsupportedCapabilities;
+
+  private markCapabilityUnsupported(capability: Capability): void {
+    if (this.unsupportedCapabilities.has(capability)) {
+      return;
+    }
+    const next = new Set(this.unsupportedCapabilities);
+    next.add(capability);
+    this.unsupportedCapabilities = next;
+    for (const listener of this.capabilityListeners) {
+      listener();
+    }
+  }
+
+  private resetUnsupportedCapabilities(): void {
+    if (this.unsupportedCapabilities.size === 0) {
+      return;
+    }
+    this.unsupportedCapabilities = new Set();
+    for (const listener of this.capabilityListeners) {
+      listener();
+    }
+  }
+
+  private captureConnection(): { generation: number; signal: AbortSignal | null } {
+    return { generation: this.connectionGeneration, signal: this.connectionSignal };
+  }
+
+  private isCurrentConnection(connection: {
+    generation: number;
+    signal: AbortSignal | null;
+  }): boolean {
+    return (
+      connection.generation === this.connectionGeneration &&
+      connection.signal === this.connectionSignal &&
+      !connection.signal?.aborted
+    );
+  }
+
+  private async runWithVPNFallback<T>(run: (service: VPNService) => Promise<T>): Promise<T> {
+    const connection = this.captureConnection();
+    const service = this.vpnService;
+    try {
+      return await run(service);
+    } catch (error) {
+      if (
+        this.isCurrentConnection(connection) &&
+        service === this.unifiedVPNService &&
+        isUnimplementedError(error)
+      ) {
+        this.vpnService = this.legacyVPNService;
+        this.markCapabilityUnsupported("unifiedVPN");
+        return await run(this.legacyVPNService);
+      }
+      throw error;
+    }
+  }
+
   submitVPNAuthResponse(endpoint: VPNEndpointStatus, challengeID: string, response: VPNResponse): Promise<void> {
-    return this.vpnService.submit(endpoint, challengeID, response);
+    return this.runWithVPNFallback((service) => service.submit(endpoint, challengeID, response));
   }
 
   cancelVPNAuthChallenge(endpoint: VPNEndpointStatus, challengeID: string): Promise<void> {
-    return this.vpnService.cancel(endpoint, challengeID);
+    return this.runWithVPNFallback((service) => service.cancel(endpoint, challengeID));
   }
 
   async setTailscaleExitNode(endpointTag: string, stableID: string): Promise<void> {
@@ -375,8 +518,20 @@ export class DaemonApi {
   }
 
   async tailscaleReauthenticate(endpointTag: string): Promise<void> {
-    await this.client.tailscaleReauthenticate({ endpointTag });
+    const connection = this.captureConnection();
+    try {
+      await this.client.tailscaleReauthenticate({ endpointTag });
+    } catch (error) {
+      if (this.isCurrentConnection(connection) && isUnimplementedError(error)) {
+        this.markCapabilityUnsupported("tailscaleReauthenticate");
+      }
+      throw error;
+    }
   }
+}
+
+function isUnimplementedError(error: unknown): boolean {
+  return error instanceof ConnectError && error.code === Code.Unimplemented;
 }
 
 function withLanguageHeader(transport: Transport, language: string): Transport {
