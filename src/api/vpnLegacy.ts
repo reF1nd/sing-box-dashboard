@@ -26,7 +26,7 @@ export function legacyVPN(client: Client<typeof StartedService>, t: Translate): 
       let openConnect: VPNEndpointStatus[] | undefined;
       let openVPN: VPNEndpointStatus[] | undefined;
       const publish = () => {
-        if (openConnect && openVPN) {
+        if (!options.signal.aborted && openConnect && openVPN) {
           const endpoints = [...openConnect, ...openVPN];
           update(() => ({ endpoints, loaded: true }));
         }
